@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"L": "minecraft:lapis_lazuli",
+		"B": "minecraft:book",
+		"I": "minecraft:iron_ingot",
+		"G": "minecraft:grindstone"
+	},
+	"pattern": [
+		"LBL",
+		"IGI"
+	],
+	"result": {
+		"id": "enchant_splitter:enchantment_splitter"
+	}
+}

@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "enchant_splitter_test",
+	"version": "1.0.0",
+	"name": "Enchant Splitter tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["dev.enchantsplitter.test.SplitterClientTest"]
+	},
+	"depends": {
+		"enchant_splitter": "*"
+	}
+}
