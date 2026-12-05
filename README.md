@@ -1,7 +1,6 @@
 # Enchant Splitter
 
-A Fabric mod that lets you split a multi-enchantment book (fished up, or looted from a mineshaft, deep dark, etc.)
-into separate single-enchantment books.
+A Fabric mod that lets you split a multi-enchantment book into separate single-enchantment books.
 
 Adds the **Enchantment Splitter** block. Put an enchanted book with 2+ enchantments in the top slot and a plain
 Book in the lower slot, click an enchantment in the list, and take the new single-enchantment book from the result
