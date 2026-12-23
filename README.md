@@ -1,6 +1,6 @@
 # Enchant Splitter
 
-[![Release](https://img.shields.io/github/v/release/hxpeerr/enchant-splitter?label=release)](https://github.com/hxpeerr/enchant-splitter/releases/latest) [![Minecraft versions](https://img.shields.io/badge/Minecraft-26.1%20--%2026.3-2f62e8)](#supported-versions) [![Blocks added](https://img.shields.io/badge/blocks%20added-0-2f62e8)](#how-splitting-works)
+[![Release](https://img.shields.io/github/v/release/hxpeerr/enchant-splitter?label=release&cacheSeconds=3600)](https://github.com/hxpeerr/enchant-splitter/releases/latest) [![Minecraft versions](https://img.shields.io/badge/Minecraft-26.1%20--%2026.3-2f62e8)](#supported-versions) [![Blocks added](https://img.shields.io/badge/blocks%20added-0-2f62e8)](#how-splitting-works)
 
 A Fabric mod that splits a book with several enchantments into separate books with one enchantment each, using the anvil you already have.
 
