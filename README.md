@@ -69,31 +69,6 @@ Works with Minecraft **26.1 to 26.3**. Needs **Fabric Loader 0.20.1+** and **Fab
 
 Still stuck? [Open an issue](https://github.com/hxpeerr/enchant-splitter/issues/new) and include your Minecraft version, your Fabric API version, and the mod list from the crash report or log.
 
-## Development
-
-Needs **Java 25**.
-
-Build one version. The Fabric API version has to match the Minecraft version:
-
-```sh
-./gradlew -Pminecraft_version=26.2 -Pfabric_api_version=0.161.0+26.2 \
-          -Pmod_version=1.1.0+mc26.2 -Pmc_dependency=26.2 build
-```
-
-`runClientGameTest` with the same `-P` flags opens a real game, builds a world, places an anvil, opens it and checks that splitting works. Screenshots are saved in `build/run/clientGameTest/screenshots`.
-
-The mod icon is generated. Do not edit it by hand:
-
-```sh
-python3 tools/generate.py
-```
-
-It needs the Pillow package. Running it again gives exactly the same image, so a clean checkout reproduces the icon that is committed.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
-
 ## Disclaimer
 
 Enchant Splitter is an independent project. It is not affiliated with, approved by, or endorsed by Mojang, Microsoft, or the Fabric project. "Minecraft" is a trademark of Mojang Synergies AB.
