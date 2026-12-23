@@ -1,40 +1,39 @@
 # Enchant Splitter
 
-A Fabric mod that splits a multi-enchantment book into separate single-enchantment books, so one lucky
-fishing catch or villager trade can become several books you actually want.
+A Fabric mod that splits a multi-enchantment book into separate single-enchantment books, using the anvil you
+already have. No new block, no new item, no new GUI.
 
 ## Features
 
-- **Split, don't destroy.** Pull one enchantment off a book and keep the rest — the source book stays intact
-  minus the enchantment you took.
-- **Pick exactly what you want.** Every enchantment on the book is listed in the GUI; click one to preview it.
+- **Works in a vanilla anvil.** Put a multi-enchantment book in the first slot and a plain Book in the second.
+- **Split, don't destroy.** The source book keeps every enchantment except the one you took.
 - **Curses included.** Curses can be split off too, which is the usual way to salvage a book you would
   otherwise throw away.
-- **Costs one plain Book per split.** No lapis, no XP levels, no anvil wear.
-- **Vanilla-shaped.** A normal block with a normal recipe, a loot table, and a pickaxe mineable tag.
+- **Costs one plain Book per split.** No lapis and no XP levels.
+- **Nothing new to craft.** The mod adds no blocks or items, so it drops into an existing world cleanly.
 
 ## Usage
 
-Place an **Enchantment Splitter** and right-click it.
+Open any anvil and place:
 
 | Slot | Item |
 |------|------|
-| Top left | An enchanted book with **2 or more** enchantments |
-| Bottom left | A plain **Book** |
-| Right | The result |
+| Left | An enchanted book with **2 or more** enchantments |
+| Right | A plain **Book** |
+| Result | A book carrying only the first enchantment |
 
-Click an enchantment in the list to preview a book carrying only that enchantment, then take the result.
-The enchantment is removed from the source book and one plain Book is consumed. Repeat until the source
-book holds a single enchantment — that last one cannot be split further, and the list says so.
+Take the result and the enchantment is removed from the source book while one plain Book is used up. Repeat
+until the source book holds a single enchantment — that last one cannot be split further, and the result slot
+stays empty.
 
 Shift-clicking the result sends the new book straight to your inventory.
 
-## Crafting
+### Which enchantment gets split off?
 
-| | | |
-|---|---|---|
-| Lapis Lazuli | Book | Lapis Lazuli |
-| Iron Ingot | Grindstone | Iron Ingot |
+The anvil has no list to click, so the mod always splits off the **first enchantment in alphabetical order by
+its registry id** — for example `minecraft:efficiency` before `minecraft:mending`. The order is stable between
+client and server, so the preview in the result slot is always the enchantment you actually receive. To get a
+specific one, split repeatedly and keep the books you want.
 
 ## Supported versions
 
@@ -58,8 +57,15 @@ not compile against them.
 2. Drop [Fabric API](https://modrinth.com/mod/fabric-api) for that same Minecraft version into `mods/`.
 3. Drop the jar matching your Minecraft version into `mods/`.
 
-The mod is required on both client and server; the block and menu are server-authoritative, and the screen
-is client-only.
+The mod is required on both client and server: the anvil result is computed server-side, and the mod hooks the
+anvil menu on both sides so the preview matches what you receive.
+
+## How it works
+
+The mod ships a single Mixin into `AnvilMenu`. When the first slot holds an enchanted book with two or more
+enchantments and the second holds a plain Book, it takes over `createResult` to preview the split book, allows
+the result to be taken at no XP cost, and on take strips the enchantment and consumes one Book. Every other
+anvil use — combining, repairing, renaming — is left untouched.
 
 ## Development
 
@@ -70,15 +76,15 @@ Build one version — the Fabric API build must match the Minecraft version:
     ./gradlew -Pminecraft_version=26.2 -Pfabric_api_version=0.161.0+26.2 \
               -Pmod_version=1.0.2+mc26.2 -Pmc_dependency=26.2 build
 
-`runClientGameTest` (same `-P` flags) opens a real client, builds a world, clicks through the GUI with the
-mouse and asserts the split logic; screenshots land in `build/run/clientGameTest/screenshots`.
+`runClientGameTest` (same `-P` flags) opens a real client, builds a world, places an anvil, opens it and
+asserts the split logic; screenshots land in `build/run/clientGameTest/screenshots`.
 
-The PNG art is generated — do not hand-edit it:
+The mod icon is generated — do not hand-edit it:
 
     python3 tools/generate.py
 
-It needs Pillow and is deterministic: regenerating from a clean checkout reproduces the committed PNGs
-pixel for pixel.
+It needs Pillow and is deterministic: regenerating from a clean checkout reproduces the committed PNG pixel
+for pixel.
 
 ## License
 

@@ -3,15 +3,15 @@
 	"id": "enchant_splitter",
 	"version": "${version}",
 	"name": "Enchant Splitter",
-	"description": "Split a multi-enchantment book into separate single-enchantment books at the Enchantment Splitter.",
+	"description": "Split a multi-enchantment book into separate single-enchantment books in an anvil.",
 	"authors": [],
 	"license": "MIT",
 	"icon": "assets/enchant_splitter/icon.png",
 	"environment": "*",
 	"entrypoints": {
-		"main": ["dev.enchantsplitter.EnchantSplitter"],
-		"client": ["dev.enchantsplitter.client.EnchantSplitterClient"]
+		"main": ["dev.enchantsplitter.EnchantSplitter"]
 	},
+	"mixins": ["enchant_splitter.mixins.json"],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "${mc_dependency}",

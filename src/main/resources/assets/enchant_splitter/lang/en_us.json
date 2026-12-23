@@ -1,8 +1,0 @@
-{
-	"block.enchant_splitter.enchantment_splitter": "Enchantment Splitter",
-	"container.enchant_splitter.enchantment_splitter": "Enchantment Splitter",
-	"gui.enchant_splitter.hint": "Place an enchanted book with 2+ enchantments.",
-	"gui.enchant_splitter.click": "Click to split this off",
-	"gui.enchant_splitter.needs_book": "Needs a Book",
-	"gui.enchant_splitter.last": "Only one enchantment left"
-}
