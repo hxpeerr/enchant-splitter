@@ -22,7 +22,7 @@ def shade(c, f):
     return (clamp(c[0] * f), clamp(c[1] * f), clamp(c[2] * f), c[3] if len(c) > 3 else 255)
 
 
-def noisy(img, rng, amount, grain=1):
+def noisy(img, rng, amount):
     px = img.load()
     w, h = img.size
     for y in range(h):

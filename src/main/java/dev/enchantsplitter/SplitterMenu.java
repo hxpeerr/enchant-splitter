@@ -161,12 +161,12 @@ public class SplitterMenu extends AbstractContainerMenu {
 		ItemStack source = this.input.getItem(SOURCE_SLOT);
 		List<Entry> entries = entries(source);
 		int index = this.selected.get();
+		this.selected.set(-1);
 		if (index >= 0 && index < entries.size()) {
 			Holder<Enchantment> target = entries.get(index).enchantment();
 			EnchantmentHelper.updateEnchantments(source, enchantments -> enchantments.removeIf(target::equals));
+			this.slots.get(BOOK_SLOT).remove(1); // also notifies the container, which refreshes the result
 		}
-		this.selected.set(-1);
-		this.slots.get(BOOK_SLOT).remove(1); // also notifies the container, which refreshes the result
 	}
 
 	@Override
