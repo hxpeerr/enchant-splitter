@@ -44,7 +44,7 @@ The PNG art is generated: `python3 tools/generate.py`. Don't hand-edit the PNGs.
 | 26.1.1    | 0.145.4+26.1.1  |
 | 26.1.2    | 0.155.3+26.1.2  |
 | 26.2      | 0.161.0+26.2    |
-| 26.3      | 0.168.0+26.3    |
+| 26.3      | 0.167.0+26.3    |
 
 ## License
 MIT
