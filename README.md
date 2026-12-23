@@ -13,28 +13,6 @@ One lucky fishing catch or librarian trade can carry three or four enchantments,
 - Uses one plain Book per split. No lapis and no levels.
 - Curses can be split off too, which is the usual way to save a book you would otherwise throw away.
 
-## Download
-
-Get the jar for your Minecraft version from the [latest release](https://github.com/hxpeerr/enchant-splitter/releases/latest):
-
-- **26.1:** `enchant-splitter-1.1.0+mc26.1.jar`
-- **26.1.1:** `enchant-splitter-1.1.0+mc26.1.1.jar`
-- **26.1.2:** `enchant-splitter-1.1.0+mc26.1.2.jar`
-- **26.2:** `enchant-splitter-1.1.0+mc26.2.jar`
-- **26.3:** `enchant-splitter-1.1.0+mc26.3.jar`
-
-Each jar is built for one Minecraft version. Pick the one that matches your game, not the newest one.
-
-## Quick start
-
-1. Install [Fabric Loader](https://fabricmc.net/use/installer/) 0.20.1 or newer for your Minecraft version.
-2. Put [Fabric API](https://modrinth.com/mod/fabric-api) for that same Minecraft version in `mods/`.
-3. Put the jar that matches your Minecraft version in `mods/`.
-4. Open any anvil. Put the enchanted book in the first slot and a plain Book in the second.
-5. Type the enchantment you want in the name field, then take the result.
-
-Install the mod on both the client and the server. The anvil works out the result on the server, and the mod changes the anvil on both sides so the result slot shows what you will really get.
-
 ## Choosing the enchantment
 
 The anvil's name field picks the enchantment. Leave it empty and you get the first one in the game's own order. Type a name and you get that one instead.
