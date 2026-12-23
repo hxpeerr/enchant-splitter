@@ -106,6 +106,10 @@ public class SplitterClientTest implements FabricClientGameTest {
 				ServerPlayer player = server.getPlayerList().getPlayers().get(0);
 				AnvilMenu menu = (AnvilMenu)player.containerMenu;
 				menu.setCarried(ItemStack.EMPTY);
+				// a name not on the book should leave the result empty rather than falling back
+				check(menu.setItemName("silk_touch"), "the rename field should accept a non-matching name");
+				check(menu.getSlot(AnvilMenu.RESULT_SLOT).getItem().isEmpty(), "non-matching name should leave result empty");
+				check(menu.getCost() == 0, "non-matching name should cost 0, was " + menu.getCost());
 				check(menu.setItemName("unbreaking"), "the rename field should accept a new name");
 				ItemStack named = menu.getSlot(AnvilMenu.RESULT_SLOT).getItem();
 				ItemEnchantments namedStored = named.get(DataComponents.STORED_ENCHANTMENTS);
@@ -118,6 +122,7 @@ public class SplitterClientTest implements FabricClientGameTest {
 				check(menu.getSlot(AnvilMenu.ADDITIONAL_SLOT).getItem().isEmpty(), "plain books used up, found " + menu.getSlot(AnvilMenu.ADDITIONAL_SLOT).getItem());
 				check(!AnvilSplitter.isSplittable(menu.getSlot(AnvilMenu.INPUT_SLOT).getItem()), "no longer splittable");
 				check(menu.getSlot(AnvilMenu.RESULT_SLOT).getItem().isEmpty(), "result should clear, found " + menu.getSlot(AnvilMenu.RESULT_SLOT).getItem());
+				check(menu.getCost() == 0, "cost should stay 0 after the final split, was " + menu.getCost());
 				List<ItemStack> inventory = player.getInventory().getNonEquipmentItems();
 				long books = inventory.stream().filter(s -> s.is(Items.ENCHANTED_BOOK)).count();
 				check(books == 2, "both split books should be in the inventory, found " + books + " " + inventory.stream().filter(s -> s.is(Items.ENCHANTED_BOOK)).toList());
