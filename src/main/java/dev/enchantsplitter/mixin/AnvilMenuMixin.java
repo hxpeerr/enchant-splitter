@@ -77,17 +77,23 @@ public abstract class AnvilMenuMixin {
 		if (!this.enchant_splitter$isSplitting()) {
 			return;
 		}
-		AnvilMenu menu = (AnvilMenu)(Object)this;
+		int index = this.enchant_splitter$selectedIndex();
+		if (index < 0) {
+			ci.cancel();
+			return;
+		}
 		Container input = this.enchant_splitter$input();
-		AnvilSplitter.strip(input.getItem(AnvilMenu.INPUT_SLOT), this.enchant_splitter$selectedIndex());
-		menu.getSlot(AnvilMenu.INPUT_SLOT).setChanged();
+		AnvilSplitter.strip(input.getItem(AnvilMenu.INPUT_SLOT), index);
 		ItemStack books = input.getItem(AnvilMenu.ADDITIONAL_SLOT);
 		books.shrink(1);
+		// Updating ADDITIONAL_SLOT calls setChanged() once with both slots in their final state,
+		// avoiding an intermediate createResult() pass while the plain book count is still un-shrunk.
 		input.setItem(AnvilMenu.ADDITIONAL_SLOT, books.isEmpty() ? ItemStack.EMPTY : books);
 		if (books.isEmpty()) {
 			// No plain book left, so vanilla would fall back to renaming the source book and shift-click would take
-			// that instead, consuming the source. Clear the result so the quick-move loop stops here.
+			// that instead, consuming the source. Clear the result and cost so the quick-move loop stops cleanly.
 			this.enchant_splitter$result().setItem(0, ItemStack.EMPTY);
+			this.cost.set(0);
 		}
 		this.enchant_splitter$playUseEffects(player);
 		ci.cancel();
@@ -97,20 +103,18 @@ public abstract class AnvilMenuMixin {
 	private void enchant_splitter$playUseEffects(Player player) {
 		ContainerLevelAccess access = ((ItemCombinerMenuAccessor)(Object)this).enchant_splitter$access();
 		access.execute((level, pos) -> {
-			level.levelEvent(1030, pos, 0);
-			if (player.hasInfiniteMaterials()) {
-				return;
-			}
 			BlockState state = level.getBlockState(pos);
-			if (!state.is(BlockTags.ANVIL) || player.getRandom().nextFloat() >= 0.12F) {
-				return;
-			}
-			BlockState damaged = AnvilBlock.damage(state);
-			if (damaged == null) {
-				level.removeBlock(pos, false);
-				level.levelEvent(1029, pos, 0);
+			if (!player.hasInfiniteMaterials() && state.is(BlockTags.ANVIL) && player.getRandom().nextFloat() < 0.12F) {
+				BlockState damaged = AnvilBlock.damage(state);
+				if (damaged == null) {
+					level.removeBlock(pos, false);
+					level.levelEvent(1029, pos, 0);
+				} else {
+					level.setBlock(pos, damaged, 2);
+					level.levelEvent(1030, pos, 0);
+				}
 			} else {
-				level.setBlock(pos, damaged, 2);
+				level.levelEvent(1030, pos, 0);
 			}
 		});
 	}
