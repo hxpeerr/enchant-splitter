@@ -75,34 +75,52 @@ public class SplitterClientTest implements FabricClientGameTest {
 			String taken = world.getServer().computeOnServer(server -> {
 				ServerPlayer player = server.getPlayerList().getPlayers().get(0);
 				AnvilMenu menu = (AnvilMenu)player.containerMenu;
+				check(menu.getCost() == 0, "splitting should cost no XP levels, was " + menu.getCost());
 				ItemStack result = menu.getSlot(AnvilMenu.RESULT_SLOT).getItem();
 				check(result.is(Items.ENCHANTED_BOOK), "result should be an enchanted book");
 				ItemEnchantments stored = result.get(DataComponents.STORED_ENCHANTMENTS);
 				check(stored != null && stored.size() == 1, "result should hold exactly one enchantment");
+				check(stored.keySet().stream().anyMatch(h -> h.is(Enchantments.EFFICIENCY)), "result should carry efficiency, the first enchantment by registry id");
 				menu.clicked(AnvilMenu.RESULT_SLOT, 0, ContainerInput.PICKUP, player);
 				ItemStack carried = menu.getCarried();
-				check(carried.is(Items.ENCHANTED_BOOK) && carried.get(DataComponents.STORED_ENCHANTMENTS).equals(stored), "carried should be the result");
+				check(carried.is(Items.ENCHANTED_BOOK), "carried should be an enchanted book");
+				ItemEnchantments carriedStored = carried.get(DataComponents.STORED_ENCHANTMENTS);
+				check(carriedStored != null && carriedStored.size() == 1, "carried should hold exactly one enchantment");
+				check(carriedStored.keySet().stream().anyMatch(h -> h.is(Enchantments.EFFICIENCY)), "carried should be the efficiency book");
 				check(AnvilSplitter.entries(menu.getSlot(AnvilMenu.INPUT_SLOT).getItem()).size() == 2, "source should have 2 enchantments left");
 				check(menu.getSlot(AnvilMenu.ADDITIONAL_SLOT).getItem().getCount() == 1, "one plain book should be used up");
-				return stored.toString();
+				ItemStack next = menu.getSlot(AnvilMenu.RESULT_SLOT).getItem();
+				ItemEnchantments nextStored = next.get(DataComponents.STORED_ENCHANTMENTS);
+				check(nextStored != null && nextStored.size() == 1, "result should preview the next split");
+				check(nextStored.keySet().stream().anyMatch(h -> h.is(Enchantments.MENDING)), "the next preview should be mending, the first of the two left");
+				check(player.getInventory().add(carried), "the split book should fit in the inventory");
+				menu.setCarried(ItemStack.EMPTY);
+				return carriedStored.toString();
 			});
 			System.out.println("[splitter-test] split off: " + taken);
 			context.waitTicks(5);
 			context.takeScreenshot("anvil-after-take");
 
-			// split the second one; the last remaining enchantment can't be split further
+			// name the second enchantment in the rename field instead of taking the first
 			world.getServer().runOnServer(server -> {
 				ServerPlayer player = server.getPlayerList().getPlayers().get(0);
 				AnvilMenu menu = (AnvilMenu)player.containerMenu;
 				menu.setCarried(ItemStack.EMPTY);
+				check(menu.setItemName("unbreaking"), "the rename field should accept a new name");
+				ItemStack named = menu.getSlot(AnvilMenu.RESULT_SLOT).getItem();
+				ItemEnchantments namedStored = named.get(DataComponents.STORED_ENCHANTMENTS);
+				check(namedStored != null && namedStored.size() == 1, "named result should hold exactly one enchantment");
+				check(namedStored.keySet().stream().anyMatch(h -> h.is(Enchantments.UNBREAKING)), "naming unbreaking should select unbreaking, not the first enchantment");
 				menu.clicked(AnvilMenu.RESULT_SLOT, 0, ContainerInput.QUICK_MOVE, player);
-				check(AnvilSplitter.entries(menu.getSlot(AnvilMenu.INPUT_SLOT).getItem()).size() == 1, "one enchantment left");
-				check(menu.getSlot(AnvilMenu.ADDITIONAL_SLOT).getItem().isEmpty(), "plain books used up");
+				List<AnvilSplitter.Entry> left = AnvilSplitter.entries(menu.getSlot(AnvilMenu.INPUT_SLOT).getItem());
+				check(left.size() == 1, "one enchantment left, found " + left.size() + " " + left + " input=" + menu.getSlot(AnvilMenu.INPUT_SLOT).getItem() + " books=" + menu.getSlot(AnvilMenu.ADDITIONAL_SLOT).getItem() + " result=" + menu.getSlot(AnvilMenu.RESULT_SLOT).getItem() + " carried=" + menu.getCarried());
+				check(left.get(0).enchantment().is(Enchantments.MENDING), "mending should be the one left behind, found " + left);
+				check(menu.getSlot(AnvilMenu.ADDITIONAL_SLOT).getItem().isEmpty(), "plain books used up, found " + menu.getSlot(AnvilMenu.ADDITIONAL_SLOT).getItem());
 				check(!AnvilSplitter.isSplittable(menu.getSlot(AnvilMenu.INPUT_SLOT).getItem()), "no longer splittable");
-				check(menu.getSlot(AnvilMenu.RESULT_SLOT).getItem().isEmpty(), "result should clear");
+				check(menu.getSlot(AnvilMenu.RESULT_SLOT).getItem().isEmpty(), "result should clear, found " + menu.getSlot(AnvilMenu.RESULT_SLOT).getItem());
 				List<ItemStack> inventory = player.getInventory().getNonEquipmentItems();
 				long books = inventory.stream().filter(s -> s.is(Items.ENCHANTED_BOOK)).count();
-				check(books == 1, "shift-click should deliver the book to the inventory, found " + books);
+				check(books == 2, "both split books should be in the inventory, found " + books + " " + inventory.stream().filter(s -> s.is(Items.ENCHANTED_BOOK)).toList());
 			});
 			context.waitTicks(5);
 			context.takeScreenshot("anvil-final");

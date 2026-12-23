@@ -26,14 +26,29 @@ Take the result and the enchantment is removed from the source book while one pl
 until the source book holds a single enchantment — that last one cannot be split further, and the result slot
 stays empty.
 
+Type an enchantment's name into the anvil's rename field to pick which one splits off; leave it blank for the
+first in registry-id order. See [Choosing the enchantment](#choosing-the-enchantment).
+
 Shift-clicking the result sends the new book straight to your inventory.
 
-### Which enchantment gets split off?
+### Choosing the enchantment
 
-The anvil has no list to click, so the mod always splits off the **first enchantment in alphabetical order by
-its registry id** — for example `minecraft:efficiency` before `minecraft:mending`. The order is stable between
-client and server, so the preview in the result slot is always the enchantment you actually receive. To get a
-specific one, split repeatedly and keep the books you want.
+The anvil's rename field is the selector:
+
+| Rename field | Result |
+|---|---|
+| blank | the first enchantment in registry-id order |
+| `mending` | Mending |
+| `minecraft:mending` | Mending |
+| `Mending` | Mending |
+
+Matching is case-insensitive and accepts the full id, the id path, or the display name. If the field names an
+enchantment the book does not carry, the result slot stays empty — clear the field to fall back to the first
+enchantment.
+
+Because the field is the selector, splitting a book takes over the anvil's rename for that book: the split book
+keeps its own name rather than the typed one. Rename books with a single enchantment, or books not being split,
+as usual.
 
 ## Supported versions
 
