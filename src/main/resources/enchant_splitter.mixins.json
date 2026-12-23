@@ -1,0 +1,9 @@
+{
+	"required": true,
+	"package": "dev.enchantsplitter.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": ["AnvilMenuMixin", "ItemCombinerMenuAccessor"],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

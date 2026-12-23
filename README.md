@@ -1,40 +1,54 @@
 # Enchant Splitter
 
-A Fabric mod that splits a multi-enchantment book into separate single-enchantment books, so one lucky
-fishing catch or villager trade can become several books you actually want.
+A Fabric mod that splits a multi-enchantment book into separate single-enchantment books, using the anvil you
+already have. No new block, no new item, no new GUI.
 
 ## Features
 
-- **Split, don't destroy.** Pull one enchantment off a book and keep the rest — the source book stays intact
-  minus the enchantment you took.
-- **Pick exactly what you want.** Every enchantment on the book is listed in the GUI; click one to preview it.
+- **Works in a vanilla anvil.** Put a multi-enchantment book in the first slot and a plain Book in the second.
+- **Split, don't destroy.** The source book keeps every enchantment except the one you took.
 - **Curses included.** Curses can be split off too, which is the usual way to salvage a book you would
   otherwise throw away.
-- **Costs one plain Book per split.** No lapis, no XP levels, no anvil wear.
-- **Vanilla-shaped.** A normal block with a normal recipe, a loot table, and a pickaxe mineable tag.
+- **Costs one plain Book per split.** No lapis and no XP levels.
+- **Nothing new to craft.** The mod adds no blocks or items, so it drops into an existing world cleanly.
 
 ## Usage
 
-Place an **Enchantment Splitter** and right-click it.
+Open any anvil and place:
 
 | Slot | Item |
 |------|------|
-| Top left | An enchanted book with **2 or more** enchantments |
-| Bottom left | A plain **Book** |
-| Right | The result |
+| First (left) | An enchanted book with **2 or more** enchantments |
+| Second (right) | A plain **Book** |
+| Result | A book carrying only the chosen enchantment |
 
-Click an enchantment in the list to preview a book carrying only that enchantment, then take the result.
-The enchantment is removed from the source book and one plain Book is consumed. Repeat until the source
-book holds a single enchantment — that last one cannot be split further, and the list says so.
+Take the result and the enchantment is removed from the source book while one plain Book is used up. Repeat
+until the source book holds a single enchantment — that last one cannot be split further, and the result slot
+stays empty.
+
+Type an enchantment's name into the anvil's rename field to pick which one splits off; leave it blank for the
+first in registry-id order. See [Choosing the enchantment](#choosing-the-enchantment).
 
 Shift-clicking the result sends the new book straight to your inventory.
 
-## Crafting
+### Choosing the enchantment
 
-| | | |
-|---|---|---|
-| Lapis Lazuli | Book | Lapis Lazuli |
-| Iron Ingot | Grindstone | Iron Ingot |
+The anvil's rename field is the selector:
+
+| Rename field | Result |
+|---|---|
+| blank | the first enchantment in registry-id order |
+| `mending` | Mending |
+| `minecraft:mending` | Mending |
+| `Mending` | Mending |
+
+Matching is case-insensitive and accepts the full id, the id path, or the display name. If the field names an
+enchantment the book does not carry, the result slot stays empty — clear the field to fall back to the first
+enchantment.
+
+Because the field is the selector, splitting a book takes over the anvil's rename for that book: the split book
+keeps its own name rather than the typed one. Rename books with a single enchantment, or books not being split,
+as usual.
 
 ## Supported versions
 
@@ -58,8 +72,16 @@ not compile against them.
 2. Drop [Fabric API](https://modrinth.com/mod/fabric-api) for that same Minecraft version into `mods/`.
 3. Drop the jar matching your Minecraft version into `mods/`.
 
-The mod is required on both client and server; the block and menu are server-authoritative, and the screen
-is client-only.
+The mod is required on both client and server: the anvil result is computed server-side, and the mod hooks the
+anvil menu on both sides so the preview matches what you receive.
+
+## How it works
+
+The mod ships two Mixins: `AnvilMenuMixin` hooks `AnvilMenu`, and `ItemCombinerMenuAccessor` exposes the menu's
+`ContainerLevelAccess` so the hook can play the anvil sound and wear the anvil. When the first slot holds an
+enchanted book with two or more enchantments and the second holds a plain Book, it takes over `createResult` to
+preview the split book, allows the result to be taken at no XP cost, and on take strips the enchantment and
+consumes one Book. Every other anvil use — combining, repairing, renaming — is left untouched.
 
 ## Development
 
@@ -70,15 +92,15 @@ Build one version — the Fabric API build must match the Minecraft version:
     ./gradlew -Pminecraft_version=26.2 -Pfabric_api_version=0.161.0+26.2 \
               -Pmod_version=1.0.2+mc26.2 -Pmc_dependency=26.2 build
 
-`runClientGameTest` (same `-P` flags) opens a real client, builds a world, clicks through the GUI with the
-mouse and asserts the split logic; screenshots land in `build/run/clientGameTest/screenshots`.
+`runClientGameTest` (same `-P` flags) opens a real client, builds a world, places an anvil, opens it and
+asserts the split logic; screenshots land in `build/run/clientGameTest/screenshots`.
 
-The PNG art is generated — do not hand-edit it:
+The mod icon is generated — do not hand-edit it:
 
     python3 tools/generate.py
 
-It needs Pillow and is deterministic: regenerating from a clean checkout reproduces the committed PNGs
-pixel for pixel.
+It needs Pillow and is deterministic: regenerating from a clean checkout reproduces the committed PNG pixel
+for pixel.
 
 ## License
 
