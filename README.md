@@ -18,9 +18,9 @@ Open any anvil and place:
 
 | Slot | Item |
 |------|------|
-| Left | An enchanted book with **2 or more** enchantments |
-| Right | A plain **Book** |
-| Result | A book carrying only the first enchantment |
+| First (left) | An enchanted book with **2 or more** enchantments |
+| Second (right) | A plain **Book** |
+| Result | A book carrying only the chosen enchantment |
 
 Take the result and the enchantment is removed from the source book while one plain Book is used up. Repeat
 until the source book holds a single enchantment — that last one cannot be split further, and the result slot
@@ -77,10 +77,11 @@ anvil menu on both sides so the preview matches what you receive.
 
 ## How it works
 
-The mod ships a single Mixin into `AnvilMenu`. When the first slot holds an enchanted book with two or more
-enchantments and the second holds a plain Book, it takes over `createResult` to preview the split book, allows
-the result to be taken at no XP cost, and on take strips the enchantment and consumes one Book. Every other
-anvil use — combining, repairing, renaming — is left untouched.
+The mod ships two Mixins: `AnvilMenuMixin` hooks `AnvilMenu`, and `ItemCombinerMenuAccessor` exposes the menu's
+`ContainerLevelAccess` so the hook can play the anvil sound and wear the anvil. When the first slot holds an
+enchanted book with two or more enchantments and the second holds a plain Book, it takes over `createResult` to
+preview the split book, allows the result to be taken at no XP cost, and on take strips the enchantment and
+consumes one Book. Every other anvil use — combining, repairing, renaming — is left untouched.
 
 ## Development
 
