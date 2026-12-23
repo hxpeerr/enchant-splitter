@@ -45,11 +45,11 @@ Requires **Minecraft 26.1 – 26.3**, **Fabric Loader 0.20.1+**, and **Fabric AP
 
 | Minecraft | Mod Jar | Fabric API |
 |:--|:--|:--|
-| 26.1 | `enchant-splitter-1.1.0+mc26.1.jar` | `0.145.1+26.1` |
-| 26.1.1 | `enchant-splitter-1.1.0+mc26.1.1.jar` | `0.145.4+26.1.1` |
-| 26.1.2 | `enchant-splitter-1.1.0+mc26.1.2.jar` | `0.155.3+26.1.2` |
-| 26.2 | `enchant-splitter-1.1.0+mc26.2.jar` | `0.161.0+26.2` |
-| 26.3 | `enchant-splitter-1.1.0+mc26.3.jar` | `0.167.0+26.3` |
+| 26.1 | `enchant-splitter-1.1.1+mc26.1.jar` | `0.145.1+26.1` |
+| 26.1.1 | `enchant-splitter-1.1.1+mc26.1.1.jar` | `0.145.4+26.1.1` |
+| 26.1.2 | `enchant-splitter-1.1.1+mc26.1.2.jar` | `0.155.3+26.1.2` |
+| 26.2 | `enchant-splitter-1.1.1+mc26.2.jar` | `0.161.0+26.2` |
+| 26.3 | `enchant-splitter-1.1.1+mc26.3.jar` | `0.167.0+26.3` |
 
 *Note: Minecraft 26.4 is not supported yet. Test versions of 26.4 changed internal code this mod relies on, so it does not currently build for them.*
 
