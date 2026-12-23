@@ -51,14 +51,6 @@ Works with Minecraft **26.1 to 26.3**. Needs **Fabric Loader 0.20.1+** and **Fab
 
 26.4 is not supported yet. The 26.4 test versions changed parts of the game's code that this mod uses, so it does not build for them.
 
-## Upgrading from 1.0
-
-1.0 added an **Enchantment Splitter** block with its own screen. That block is gone in 1.1.0, and splitting now happens in a normal anvil.
-
-- Remove the old jar before you add the new one.
-- Break any splitter blocks you placed before you upgrade. After the upgrade the game does not know what they are, so they will vanish along with anything inside them.
-- The recipe, the drop table and the block pictures are no longer included, so nothing new shows up in the creative menu.
-
 ## Troubleshooting
 
 - **The result slot is empty.** The book has fewer than two enchantments, the second slot has no plain Book, or the name field names an enchantment the book does not have. Clear the field to fall back to the first one.
