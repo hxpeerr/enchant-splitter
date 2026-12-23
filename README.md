@@ -2,65 +2,67 @@
 
 [![Release](https://img.shields.io/github/v/release/hxpeerr/enchant-splitter?label=release&cacheSeconds=3600)](https://github.com/hxpeerr/enchant-splitter/releases/latest) [![Minecraft versions](https://img.shields.io/badge/Minecraft-26.1%20--%2026.3-2f62e8)](#supported-versions)
 
-A Fabric mod that splits a book with several enchantments into separate books with one enchantment each, using the anvil you already have.
+A Fabric mod that splits a book with multiple enchantments into separate single-enchantment books using the normal anvil.
 
-One lucky fishing catch or librarian trade can carry three or four enchantments, and you only want one of them. This mod pulls them apart. Put the book in an anvil with a plain Book, type the enchantment you want in the name field, and take the result. The first book keeps everything else.
+One lucky fishing catch or librarian trade can carry three or four enchantments when you only want one. Put the book in an anvil with a plain book, type the enchantment you want in the name field, and take the result—the original book keeps everything else.
 
 ![An anvil with a three-enchantment book in the first slot, two plain books in the second, and a single-enchantment book shown in the result slot.](docs/anvil.png)
 
-- Adds no blocks, no items and no new screens. It changes the normal anvil, so it works in a world you already have.
-- Splits without destroying: the first book keeps every enchantment except the one you took.
-- Uses one plain Book per split. No lapis and no levels.
-- Curses can be split off too, which is the usual way to save a book you would otherwise throw away.
+## Features
 
-## Choosing the enchantment
+- **Vanilla-friendly:** Adds no blocks, items, or new screens. It uses the normal anvil and works safely in existing worlds.
+- **Non-destructive:** The original book keeps every enchantment except the one you pull off.
+- **No XP or lapis:** Each split costs only one plain book.
+- **Supports curses:** Split curses off a book to salvage enchantments you would otherwise throw away.
 
-The anvil's name field picks the enchantment. Leave it empty and you get the first one in the game's own order. Type a name and you get that one instead.
+## Choosing an Enchantment
+
+Use the anvil's name field to pick which enchantment splits off. Leave it blank to take the first enchantment in the game's default order.
 
 | Name field | What splits off |
 |:--|:--|
-| empty | the first enchantment in the game's own order |
+| *(empty)* | First enchantment in default order |
 | `mending` | Mending |
-| `minecraft:mending` | Mending |
 | `Mending` | Mending |
+| `minecraft:mending` | Mending |
 
-Capital letters do not matter, and you can use the short name or the full name. If the field names an enchantment the book does not have, the result slot stays empty instead of picking something else. Clear the field to get the first one again.
+Capitalization does not matter, and both short names and full IDs work. If you type an enchantment the book does not have, the result slot stays empty instead of falling back to another one—clear the field to reset it.
 
-The name field is the picker, so a split book keeps its own name and does not take the name you typed. Rename books with a single enchantment, or books you are not splitting, as usual.
+Because the name field acts as a picker during a split, the output book keeps its default name. You can still rename single-enchantment books or books you are not splitting as usual.
 
-## How splitting works
+## How Splitting Works
 
-- **The first book keeps the rest.** Taking the result removes only the enchantment you picked, so a book with four enchantments becomes a book with one and a book with three.
-- **One plain Book per split.** The second slot holds plain Books, and each split uses one.
-- **No levels.** A split costs no XP.
-- **The last enchantment cannot be split.** A book with one enchantment has nothing to pull off, so the result slot stays empty.
-- **Shift-click works.** Shift-clicking the result sends the new book to your inventory, and it stops once the plain Books run out.
-- **Everything else is unchanged.** Combining, repairing and renaming work exactly as they do without the mod.
+- **The original book keeps the rest:** Removing one enchantment from a four-enchantment book leaves you with a one-enchantment book and a three-enchantment book.
+- **One plain book per split:** Place plain books in the second slot; each split consumes one.
+- **Zero XP cost:** Splitting does not cost levels.
+- **Single-enchantment books cannot be split:** A book with only one enchantment leaves the result slot empty.
+- **Shift-click supported:** Shift-clicking sends split books to your inventory and stops automatically when the plain books run out.
+- **Vanilla behavior unchanged:** Combining, repairing, and renaming work exactly as they do without the mod.
 
-## Supported versions
+## Supported Versions
 
-Works with Minecraft **26.1 to 26.3**. Needs **Fabric Loader 0.20.1+** and **Fabric API**.
+Requires **Minecraft 26.1 – 26.3**, **Fabric Loader 0.20.1+**, and **Fabric API**.
 
-| Minecraft | Jar | Fabric API |
+| Minecraft | Mod Jar | Fabric API |
 |:--|:--|:--|
-| 26.1 | `enchant-splitter-1.1.0+mc26.1.jar` | 0.145.1+26.1 |
-| 26.1.1 | `enchant-splitter-1.1.0+mc26.1.1.jar` | 0.145.4+26.1.1 |
-| 26.1.2 | `enchant-splitter-1.1.0+mc26.1.2.jar` | 0.155.3+26.1.2 |
-| 26.2 | `enchant-splitter-1.1.0+mc26.2.jar` | 0.161.0+26.2 |
-| 26.3 | `enchant-splitter-1.1.0+mc26.3.jar` | 0.167.0+26.3 |
+| 26.1 | `enchant-splitter-1.1.0+mc26.1.jar` | `0.145.1+26.1` |
+| 26.1.1 | `enchant-splitter-1.1.0+mc26.1.1.jar` | `0.145.4+26.1.1` |
+| 26.1.2 | `enchant-splitter-1.1.0+mc26.1.2.jar` | `0.155.3+26.1.2` |
+| 26.2 | `enchant-splitter-1.1.0+mc26.2.jar` | `0.161.0+26.2` |
+| 26.3 | `enchant-splitter-1.1.0+mc26.3.jar` | `0.167.0+26.3` |
 
-26.4 is not supported yet. The 26.4 test versions changed parts of the game's code that this mod uses, so it does not build for them.
+*Note: Minecraft 26.4 is not supported yet. Test versions of 26.4 changed internal code this mod relies on, so it does not currently build for them.*
 
 ## Troubleshooting
 
-- **The result slot is empty.** The book has fewer than two enchantments, the second slot has no plain Book, or the name field names an enchantment the book does not have. Clear the field to fall back to the first one.
-- **The wrong enchantment split off.** The field was empty, so you got the first one in the game's own order. Type the name you want.
-- **Shift-click only gave me one book.** That is on purpose. It stops when the plain Books run out, so your first book is never used up by accident.
-- **The new book has the wrong name.** The name field is the picker, so it is not used as a name. Rename the new book in a second pass through the anvil.
-- **Nothing happens at all.** Check that the jar matches your Minecraft version, and that Fabric API is installed for the same version.
+- **The result slot is empty:** Make sure the first book has at least two enchantments, there is a plain book in the second slot, and the name field is either empty or matches an enchantment on the book.
+- **The wrong enchantment split off:** Leaving the name field blank selects the first enchantment in default order. Type the specific enchantment name you want instead.
+- **Shift-click only gave me one book:** Shift-clicking stops once the plain books in the second slot run out so your original book is never consumed by accident.
+- **The new book didn't get renamed:** The name field only selects the enchantment during a split. Rename the output book in a separate anvil pass.
+- **Nothing happens at all:** Verify that your mod jar matches your exact Minecraft version and that the matching version of Fabric API is installed.
 
-Still stuck? [Open an issue](https://github.com/hxpeerr/enchant-splitter/issues/new) and include your Minecraft version, your Fabric API version, and the mod list from the crash report or log.
+Still stuck? [Open an issue](https://github.com/hxpeerr/enchant-splitter/issues/new) and include your Minecraft version, Fabric API version, and the mod list from your log or crash report.
 
 ## Disclaimer
 
-Enchant Splitter is an independent project. It is not affiliated with, approved by, or endorsed by Mojang, Microsoft, or the Fabric project. "Minecraft" is a trademark of Mojang Synergies AB.
+Enchant Splitter is an independent project and is not affiliated with, approved by, or endorsed by Mojang, Microsoft, or the Fabric project. "Minecraft" is a trademark of Mojang Synergies AB.
