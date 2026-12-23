@@ -43,11 +43,11 @@ One jar per Minecraft version, each compiled against that version. Requires **Fa
 
 | Minecraft | Jar | Fabric API |
 |-----------|-----|------------|
-| 26.1      | `enchant-splitter-1.0.1+mc26.1.jar`   | 0.145.1+26.1   |
-| 26.1.1    | `enchant-splitter-1.0.1+mc26.1.1.jar` | 0.145.4+26.1.1 |
-| 26.1.2    | `enchant-splitter-1.0.1+mc26.1.2.jar` | 0.155.3+26.1.2 |
-| 26.2      | `enchant-splitter-1.0.1+mc26.2.jar`   | 0.161.0+26.2   |
-| 26.3      | `enchant-splitter-1.0.1+mc26.3.jar`   | 0.167.0+26.3   |
+| 26.1      | `enchant-splitter-1.0.2+mc26.1.jar`   | 0.145.1+26.1   |
+| 26.1.1    | `enchant-splitter-1.0.2+mc26.1.1.jar` | 0.145.4+26.1.1 |
+| 26.1.2    | `enchant-splitter-1.0.2+mc26.1.2.jar` | 0.155.3+26.1.2 |
+| 26.2      | `enchant-splitter-1.0.2+mc26.2.jar`   | 0.161.0+26.2   |
+| 26.3      | `enchant-splitter-1.0.2+mc26.3.jar`   | 0.167.0+26.3   |
 
 26.4 is not supported yet: the 26.4 pre-releases rename some rendering and registry APIs, so the mod does
 not compile against them.
@@ -68,7 +68,7 @@ Needs **JDK 25**.
 Build one version — the Fabric API build must match the Minecraft version:
 
     ./gradlew -Pminecraft_version=26.2 -Pfabric_api_version=0.161.0+26.2 \
-              -Pmod_version=1.0.1+mc26.2 -Pmc_dependency=26.2 build
+              -Pmod_version=1.0.2+mc26.2 -Pmc_dependency=26.2 build
 
 `runClientGameTest` (same `-P` flags) opens a real client, builds a world, clicks through the GUI with the
 mouse and asserts the split logic; screenshots land in `build/run/clientGameTest/screenshots`.
