@@ -2,42 +2,19 @@
 
 [![Release](https://img.shields.io/github/v/release/hxpeerr/enchant-splitter?label=release&cacheSeconds=3600)](https://github.com/hxpeerr/enchant-splitter/releases/latest) [![Minecraft versions](https://img.shields.io/badge/Minecraft-26.1%20--%2026.3-2f62e8)](#supported-versions)
 
-A Fabric mod that splits a book with multiple enchantments into separate single-enchantment books using the normal anvil.
+Splits a book with multiple enchantments into separate books with one enchantment each using an anvil; does not require xp, and works on curses too.
 
-One lucky fishing catch or librarian trade can carry three or four enchantments when you only want one. Put the book in an anvil with a plain book, type the enchantment you want in the name field, and take the result—the original book keeps everything else.
+![Minecraft anvil interface showing a multi-enchantment book in the first slot, a plain Book in the second slot, and a single-enchantment book in the result slot](https://raw.githubusercontent.com/hxpeerr/enchant-splitter/main/docs/anvil.png)
 
-![An anvil with a three-enchantment book in the first slot, two plain books in the second, and a single-enchantment book shown in the result slot.](docs/anvil.png)
+### Usage
 
-## Features
+Put an enchanted book with two or more enchantments in the anvil's first slot and a plain Book in the second. The result slot shows a book with one enchantment. Taking it removes that enchantment from the first book and uses one plain Book.
 
-- **Vanilla-friendly:** Adds no blocks, items, or new screens. It uses the normal anvil and works safely in existing worlds.
-- **Non-destructive:** The original book keeps every enchantment except the one you pull off.
-- **No XP or lapis:** Each split costs only one plain book.
-- **Supports curses:** Split curses off a book to salvage enchantments you would otherwise throw away.
+Type an enchantment's name in the anvil's name field to pick which one splits off. Capital letters do not matter, and both short and full names work (for example, `mending`, `Mending`, or `minecraft:mending`). Leave the field empty for the first enchantment in the game's own order.
 
-## Choosing an Enchantment
-
-Use the anvil's name field to pick which enchantment splits off. Leave it blank to take the first enchantment in the game's default order.
-
-| Name field | What splits off |
-|:--|:--|
-| *(empty)* | First enchantment in default order |
-| `mending` | Mending |
-| `Mending` | Mending |
-| `minecraft:mending` | Mending |
-
-Capitalization does not matter, and both short names and full IDs work. If you type an enchantment the book does not have, the result slot stays empty instead of falling back to another one—clear the field to reset it.
-
-Because the name field acts as a picker during a split, the output book keeps its default name. You can still rename single-enchantment books or books you are not splitting as usual.
-
-## How Splitting Works
-
-- **The original book keeps the rest:** Removing one enchantment from a four-enchantment book leaves you with a one-enchantment book and a three-enchantment book.
-- **One plain book per split:** Place plain books in the second slot; each split consumes one.
-- **Zero XP cost:** Splitting does not cost levels.
-- **Single-enchantment books cannot be split:** A book with only one enchantment leaves the result slot empty.
-- **Shift-click supported:** Shift-clicking sends split books to your inventory and stops automatically when the plain books run out.
-- **Vanilla behavior unchanged:** Combining, repairing, and renaming work exactly as they do without the mod.
+- **Unmatched names:** If the book does not have the enchantment you typed, the result slot stays empty until you clear or change the field.
+- **No renaming during a split:** The name field only picks the enchantment. Rename single-enchantment books as usual in a separate pass.
+- **Vanilla behavior preserved:** Combining, repairing, and renaming are unchanged, and shift-clicking stops once the plain Books run out.
 
 ## Supported Versions
 
